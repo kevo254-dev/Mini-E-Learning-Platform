@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini E-Learning Platform</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; 
+      padding: 0;
+      background: #f5f7fa;
+      color: #333;
+    }
+    header {
+      background: #2d89ef;
+      padding: 1rem;
+      text-align: center;
+      color: white;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .course-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 250px;
+      margin: 1rem;
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    }
+    .course-card h3 {
+      margin: 0.5rem 0;
+      color: #2d89ef;
+    }
+    button {
+      padding: 0.6rem 1rem;
+      margin-top: 1rem;
+      border: none;
+      border-radius: 6px;
+      background: #2d89ef;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #1e5cb3;
+    }
+    #course-detail {
+      display: none;
+      padding: 2rem;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin: 2rem auto;
+      max-width: 600px;
+    }
+    #back-btn {
+      background: #777;
+    }
+    #back-btn:hover {
+      background: #555;
+    }
+    .completed {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mini E-Learning Platform</h1>
+  </header>
+
+  <div id="course-list" class="container"></div>
+
+  <div id="course-detail">
+    <h2 id="detail-title"></h2>
+    <p id="detail-description"></p>
+    <h4>Lessons:</h4>
+    <ul id="lesson-list"></ul>
+    <button id="complete-btn">Mark as Completed</button>
+    <button id="back-btn">Back to Courses</button>
+    <p id="status"></p>
+  </div>
+
+  <script>
+    // Course Data (stored in array)
+    const courses = [
+      {
+        id: 1,
+        title: "HTML Basics",
+        description: "Learn the structure of webpages using HTML.",
+        lessons: ["Introduction to HTML", "Tags and Attributes", "Forms and Links"],
+        completed: false
+      },
+      {
+        id: 2,
+        title: "CSS Styling",
+        description: "Style your webpages with CSS.",
+        lessons: ["Selectors & Properties", "Flexbox & Grid", "Responsive Design"],
+        completed: false
+      },
+      {
+        id: 3,
+        title: "JavaScript Essentials",
+        description: "Add interactivity to your site with JavaScript.",
+        lessons: ["Variables & Functions", "DOM Manipulation", "Events & Loops"],
+        completed: false
+      }
+    ];
+
+    const courseList = document.getElementById("course-list");
+    const courseDetail = document.getElementById("course-detail");
+    const detailTitle = document.getElementById("detail-title");
+    const detailDescription = document.getElementById("detail-description");
+    const lessonList = document.getElementById("lesson-list");
+    const completeBtn = document.getElementById("complete-btn");
+    const backBtn = document.getElementById("back-btn");
+    const status = document.getElementById("status");
+
+    // Render list of courses
+    function renderCourses() {
+      courseList.innerHTML = "";
+      courses.forEach(course => {
+        const card = document.createElement("div");
+        card.className = "course-card";
+        card.innerHTML = `
+          <h3>${course.title}</h3>
+          <p>${course.description}</p>
+          <p>Status: ${course.completed ? "<span class='completed'>Completed</span>" : "In Progress"}</p>
+        `;
+        card.onclick = () => showDetail(course.id);
+        courseList.appendChild(card);
+      });
+    }
+
+    // Show course details
+    function showDetail(id) {
+      const course = courses.find(c => c.id === id);
+      detailTitle.textContent = course.title;
+      detailDescription.textContent = course.description;
+      lessonList.innerHTML = "";
+      course.lessons.forEach(lesson => {
+        const li = document.createElement("li");
+        li.textContent = lesson;
+        lessonList.appendChild(li);
+      });
+      status.textContent = course.completed ? "✅ This course is completed!" : "";
+      completeBtn.onclick = () => markCompleted(course);
+      courseList.style.display = "none";
+      courseDetail.style.display = "block";
+    }
+
+    // Mark course as completed
+    function markCompleted(course) {
+      course.completed = true;
+      status.textContent = "✅ This course is completed!";
+      renderCourses();
+    }
+
+    // Back to course list
+    backBtn.onclick = () => {
+      courseDetail.style.display = "none";
+      courseList.style.display = "flex";
+    };
+
+    // Initial render
+    renderCourses();
+  </script>
+</body>
+</html>
